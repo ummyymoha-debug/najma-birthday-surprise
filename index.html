@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Surprise 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* GENERAL PAGE DESIGN */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #ffc1d9, #f7c5ff);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-x: hidden;
+    padding: 25px;
+    color: #773653;
+}
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -40px;
+    color: #a56ac7;
+    opacity: .65;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .7;
+    }
+
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 420px;
+    padding: 40px;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 30px;
+    background: rgba(255,255,255,.65);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 45px rgba(160,65,110,.18);
+    text-align: center;
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+    animation: appear .6s ease;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 32px;
+    line-height: 1.5;
+    color: #d94d91;
+    margin: 15px 0;
+}
+
+h2 {
+    color: #bd4f88;
+    margin: 15px 0;
+    font-size: 23px;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 12px 0;
+}
+
+.decoration {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+button {
+    border: none;
+    background: linear-gradient(135deg, #ed77ad, #bd69c9);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 7px 18px rgba(190,90,150,.25);
+    transition: .25s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 10px 22px rgba(190,90,150,.35);
+}
+
+
+/* BIRTHDAY DATE INPUT */
+
+input {
+    width: 100%;
+    max-width: 260px;
+    padding: 15px;
+    border: 2px solid #f1a7ca;
+    border-radius: 15px;
+    outline: none;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 19px;
+    letter-spacing: 3px;
+    color: #8e3f6b;
+    background: #fff8fc;
+    margin-top: 20px;
+}
+
+input:focus {
+    border-color: #c46bb0;
+    box-shadow: 0 0 10px #f4b5d9;
+}
+
+.error {
+    color: #d83264;
+    font-size: 13px;
+    min-height: 25px;
+    margin-top: 12px;
+}
+
+
+/* CHOCOLATE BIRTHDAY CAKE */
+
+.cake-area {
+    width: 280px;
+    height: 260px;
+    margin: 25px auto 5px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    animation: cakeAppear 1s ease;
+}
+
+@keyframes cakeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.cake {
+    position: relative;
+    width: 220px;
+    height: 150px;
+    border-radius: 12px 12px 20px 20px;
+
+    background: linear-gradient(
+        to bottom,
+        #713a25 0px,
+        #713a25 42px,
+        #f5d2b7 42px,
+        #f5d2b7 50px,
+        #81432b 50px,
+        #81432b 92px,
+        #f5d2b7 92px,
+        #f5d2b7 100px,
+        #713a25 100px,
+        #713a25 150px
+    );
+
+    box-shadow: 0 12px 20px rgba(70,25,10,.25);
+}
+
+.icing {
+    position: absolute;
+    top: -10px;
+    left: -5px;
+    width: 230px;
+    height: 38px;
+    background: linear-gradient(#a96a48, #60301d);
+    border-radius: 50%;
+    z-index: 3;
+}
+
+.icing::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    width: 15px;
+    height: 28px;
+    background: #60301d;
+    border-radius: 0 0 10px 10px;
+
+    box-shadow:
+        50px 5px #60301d,
+        100px -2px #60301d,
+        155px 7px #60301d;
+}
+
+.candle {
+    position: absolute;
+    bottom: 145px;
+    width: 14px;
+    height: 55px;
+
+    background: repeating-linear-gradient(
+        45deg,
+        #fff4f8,
+        #fff4f8 7px,
+        #ff69a9 7px,
+        #ff69a9 14px
+    );
+
+    border-radius: 5px 5px 0 0;
+    z-index: 4;
+}
+
+.candle-one {
+    left: 55px;
+}
+
+.candle-two {
+    left: 103px;
+    height: 65px;
+}
+
+.candle-three {
+    left: 151px;
+}
+
+.flame {
+    position: absolute;
+    width: 18px;
+    height: 26px;
+
+    background: radial-gradient(
+        circle at 50% 70%,
+        #fff7a8,
+        #ff9f43 60%,
+        #ff5e5e
+    );
+
+    border-radius: 50% 50% 45% 45%;
+    top: -26px;
+    left: -2px;
+    transform: rotate(45deg);
+    box-shadow: 0 0 20px #ffad42;
+    animation: flicker .5s infinite alternate;
+}
+
+.flame.blown {
+    display: none;
+}
+
+@keyframes flicker {
+    from {
+        transform: rotate(40deg) scale(1);
+    }
+
+    to {
+        transform: rotate(50deg) scale(1.12);
+    }
+}
+
+.plate {
+    position: absolute;
+    bottom: -12px;
+    left: -25px;
+    width: 270px;
+    height: 22px;
+    background: linear-gradient(#fff, #e8c8df);
+    border-radius: 50%;
+    box-shadow: 0 5px 8px rgba(70,25,10,.15);
+    z-index: -1;
+}
+
+.chocolate-chip {
+    position: absolute;
+    top: -27px;
+    right: 18px;
+    font-size: 22px;
+    z-index: 5;
+}
+
+.strawberry {
+    position: absolute;
+    top: -30px;
+    left: 18px;
+    font-size: 24px;
+    z-index: 5;
+}
+
+
+/* FRIENDSHIP COUNTER */
+
+.counter-section {
+    margin-top: 35px;
+    padding: 25px 20px;
+    background: #f5f8e9;
+    border-radius: 20px;
+}
+
+.counter-title {
+    color: #bd5276;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.counter-subtitle {
+    color: #94616b;
+    font-size: 13px;
+}
+
+.counter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.counter-box {
+    background: #fff7fa;
+    padding: 15px 5px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.06);
+}
+
+.counter-number {
+    color: #bd5276;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.counter-label {
+    color: #986d78;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.counter-blessing {
+    color: #a64e70;
+    font-weight: 500;
+    margin-top: 15px;
+}
+
+.wish-message {
+    font-family: 'Pacifico', cursive;
+    color: #d94d91;
+    font-size: 22px;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =================================
+   SCRAPBOOK MEMORY GALLERY
+================================= */
+
+.memory-gallery {
+    margin-top: 35px;
+    padding: 30px 20px;
+    background: rgba(255, 247, 250, .85);
+    border-radius: 22px;
+}
+
+.gallery-heading {
+    font-family: 'Pacifico', cursive;
+    color: #d94d91;
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.gallery-intro {
+    color: #94616b;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.memory-section {
+    margin-top: 30px;
+}
+
+.memory-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 21px;
+    color: #bd5276;
+    margin-bottom: 18px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 10px;
+    align-items: start;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.polaroid {
+    background: #fff;
+    padding: 8px 8px 13px;
+    border-radius: 4px;
+    box-shadow: 0 5px 15px rgba(120, 60, 90, .16);
+    transform: rotate(-2deg);
+    transition: transform .3s ease, box-shadow .3s ease;
+    cursor: pointer;
+    opacity: 0;
+    animation: photoAppear .8s ease forwards;
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(2.5deg);
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 0 12px 25px rgba(120, 60, 90, .25);
+    z-index: 2;
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.photo-caption {
+    font-family: 'Pacifico', cursive;
+    font-size: 12px;
+    color: #bd5276;
+    margin-top: 9px;
+}
+
+@keyframes photoAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) rotate(-3deg);
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* VIDEO MEMORY */
+
+.video-frame {
+    background: white;
+    padding: 10px 10px 15px;
+    box-shadow: 0 6px 18px rgba(120, 60, 90, .18);
+    transform: rotate(-1deg);
+    margin: 15px auto;
+    max-width: 600px;
+}
+
+.video-frame video {
+    width: 100%;
+    display: block;
+    border-radius: 3px;
+    background: #f5dce8;
+}
+
+.video-caption {
+    font-family: 'Pacifico', cursive;
+    color: #bd5276;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+
+/* SCROLL ANIMATION */
+
+.memory-section {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.memory-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ENLARGED PHOTO VIEW */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(35, 15, 30, .88);
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border: 8px solid white;
+    border-bottom: 20px solid white;
+    border-radius: 4px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.3);
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: white;
+    font-size: 35px;
+    background: none;
+    box-shadow: none;
+    padding: 5px 12px;
+    margin: 0;
+}
+
+.close-lightbox:hover {
+    transform: scale(1.1);
+    box-shadow: none;
+}
+
+
+/* =================================
+   LOVE LETTER SECTION
+================================= */
+
+.love-letter-section {
+    margin-top: 40px;
+    padding: 30px 20px;
+    background: linear-gradient(145deg, #fff0f5, #ffe0eb);
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.love-letter-heading {
+    font-family: 'Pacifico', cursive;
+    color: #d94d91;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.love-letter-subtitle {
+    color: #94616b;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+
+/* ENVELOPE */
+
+.envelope-wrapper {
+    position: relative;
+    width: 260px;
+    height: 190px;
+    margin: 35px auto 15px;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    background: #e98caf;
+    border-radius: 8px;
+    box-shadow: 0 12px 25px rgba(160,65,110,.2);
+}
+
+/* ENVELOPE FRONT */
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #f7a8c6, #e77ca8);
+    clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 8px;
+    z-index: 4;
+}
+
+/* ENVELOPE FLAP */
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: #d96f9d;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 5;
+}
+
+/* LETTER INSIDE ENVELOPE */
+
+.letter-paper {
+    position: absolute;
+    width: 85%;
+    height: 135px;
+    left: 7.5%;
+    bottom: 10px;
+    background: #fffdf8;
+    border-radius: 5px;
+    padding: 15px 10px;
+    color: #bd5276;
+    box-shadow: 0 3px 10px rgba(0,0,0,.08);
+    transition: transform 1s ease, height 1s ease;
+    z-index: 2;
+}
+
+.letter-paper p {
+    font-family: 'Pacifico', cursive;
+    font-size: 17px;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+.letter-lines {
+    width: 80%;
+    height: 4px;
+    background: #f5c8d8;
+    border-radius: 5px;
+    margin: 10px auto;
+}
+
+/* HEART ON ENVELOPE */
+
+.envelope-heart {
+    position: absolute;
+    top: 53px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 42px;
+    z-index: 6;
+    transition: opacity .4s ease, transform .4s ease;
+    filter: drop-shadow(0 3px 4px rgba(150,30,70,.2));
+}
+
+/* ENVELOPE OPEN ANIMATION */
+
+.envelope-wrapper.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-wrapper.open .envelope-heart {
+    opacity: 0;
+    transform: translateX(-50%) scale(.5);
+}
+
+.envelope-wrapper.open .letter-paper {
+    transform: translateY(-95px);
+    height: 165px;
+}
+
+/* BUTTON UNDER ENVELOPE */
+
+.love-letter-button {
+    width: 100%;
+    max-width: 300px;
+    padding: 17px 15px;
+    border-radius: 18px;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+/* FULL LETTER REVEAL */
+
+.full-letter {
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(20px);
+    transition:
+        max-height 1.2s ease,
+        opacity .8s ease,
+        transform .8s ease,
+        padding .8s ease;
+    background: #fffdf8;
+    border-radius: 18px;
+    margin-top: 0;
+    padding: 0 30px;
+    box-shadow: 0 8px 22px rgba(160,65,110,.12);
+}
+
+.full-letter.show {
+    display: block;
+    max-height: 2000px;
+    opacity: 1;
+    transform: translateY(0);
+    padding: 30px 45px;
+    margin-top: 30px;
+}
+
+.full-letter h2 {
+    font-family: 'Pacifico', cursive;
+    color: #d94d91;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.full-letter p {
+    color: #80516a;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 12px 0;
+    text-align: left;
+}
+
+.letter-signature {
+    font-family: 'Pacifico', cursive;
+    color: #d94d91 !important;
+    font-size: 19px !important;
+    margin-top: 20px !important;
+}
+
+
+/* =================================
+   WIDE LAPTOP / DESKTOP LAYOUT
+================================= */
+
+@media (min-width: 900px) {
+
+    .container {
+        max-width: 1400px;
+        padding: 45px;
+    }
+
+    /* Cake and birthday instructions side by side */
+
+    #cakeScreen.active {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "title title"
+            "subtitle subtitle"
+            "cake wish"
+            "cake instruction"
+            "cake blow"
+            "message message";
+        align-items: center;
+        column-gap: 35px;
+    }
+
+    #cakeScreen > h1 {
+        grid-area: title;
+    }
+
+    #cakeScreen > p:first-of-type {
+        grid-area: subtitle;
+    }
+
+    #cakeScreen > .cake-area {
+        grid-area: cake;
+        justify-self: center;
+        margin: 15px auto;
+        transform: scale(1.08);
+    }
+
+    #cakeScreen > h2 {
+        grid-area: wish;
+        align-self: end;
+        margin-bottom: 0;
+    }
+
+    #cakeScreen > p:nth-of-type(2) {
+        grid-area: instruction;
+        align-self: start;
+    }
+
+    #cakeScreen > #blowButton {
+        grid-area: blow;
+        justify-self: center;
+        align-self: start;
+        margin-top: 5px;
+    }
+
+    #cakeScreen > #blownMessage {
+        grid-area: message;
+        width: 100%;
+    }
+
+    /* Wider friendship counter */
+
+    .counter-section {
+        max-width: 100%;
+        padding: 28px 45px;
+    }
+
+    .counter-grid {
+        max-width: 850px;
+        margin: 25px auto;
+        gap: 20px;
+    }
+
+    .counter-box {
+        padding: 20px 10px;
+    }
+
+    .counter-number {
+        font-size: 30px;
+    }
+
+    .counter-label {
+        font-size: 11px;
+    }
+
+    /* KEEP THE MEMORY GALLERY VERTICAL */
+
+    .memory-gallery {
+        display: block;
+        padding: 35px;
+    }
+
+    .gallery-heading {
+        margin-bottom: 0;
+    }
+
+    .gallery-intro {
+        margin-bottom: 25px;
+    }
+
+    .memory-section {
+        display: block;
+        width: 100%;
+        margin-top: 40px;
+    }
+
+    .memory-title {
+        min-height: auto;
+        margin-bottom: 22px;
+        font-size: 24px;
+    }
+
+    /* Two large portrait photos per row */
+
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+        max-width: 950px;
+        margin: 0 auto;
+    }
+
+    .polaroid {
+        padding: 10px 10px 16px;
+    }
+
+    .polaroid img {
+        aspect-ratio: 3 / 4;
+    }
+
+    .photo-caption {
+        font-size: 13px;
+    }
+
+    .video-frame {
+        max-width: 600px;
+    }
+
+    /* LOVE LETTER: SINGLE COLUMN, LESS EMPTY SPACE */
+
+    .love-letter-section {
+        padding: 35px;
+    }
+
+    .envelope-wrapper {
+        width: 380px;
+        height: 220px;
+    }
+
+    .envelope {
+        height: 175px;
+    }
+
+    .envelope-flap {
+        height: 115px;
+    }
+
+    .envelope-heart {
+        top: 65px;
+        font-size: 48px;
+    }
+
+    .letter-paper {
+        height: 155px;
+    }
+
+    .envelope-wrapper.open .letter-paper {
+        transform: translateY(-110px);
+        height: 185px;
+    }
+
+    .full-letter.show {
+        display: block;
+        max-width: 1000px;
+        padding: 30px 45px;
+        text-align: left;
+    }
+
+    .full-letter h2 {
+        text-align: center;
+        margin-bottom: 18px;
+    }
+
+    .full-letter p {
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 12px 0;
+    }
+
+}
+
+
+/* TABLET LAYOUT */
+
+@media (min-width: 600px) and (max-width: 899px) {
+
+    .container {
+        max-width: 850px;
+        padding: 35px;
+    }
+
+    .memory-gallery {
+        padding: 30px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .polaroid img {
+        aspect-ratio: 3 / 4;
+    }
+
+    .video-frame {
+        max-width: 500px;
+    }
+
+    .full-letter.show {
+        padding: 25px 30px;
+    }
+
+}
+
+
+/* SMALL SCREEN ADJUSTMENTS */
+
+@media (max-width: 599px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 30px 18px;
+    }
+
+    .counter-grid {
+        gap: 8px;
+    }
+
+    .counter-number {
+        font-size: 19px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .photo-grid {
+        gap: 12px 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .polaroid {
+        padding: 6px 6px 11px;
+    }
+
+    .polaroid img {
+        aspect-ratio: 3 / 4;
+    }
+
+    .memory-title {
+        font-size: 19px;
+    }
+
+    .envelope-wrapper {
+        transform: scale(.9);
+        transform-origin: center;
+    }
+
+    .full-letter.show {
+        padding: 22px 16px;
+    }
+
+    .full-letter p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+
+    <!-- WELCOME SCREEN -->
+
+    <section class="screen active" id="welcome">
+
+        <div class="decoration">🎀💗</div>
+
+        <h1>HAPPY BIRTHDAY TWINNYY!!😝</h1>
+
+        <p>The day a DIVA was born💋</p>
+
+        <button onclick="showBirthdayCheck()">
+            Open Your Surprise 💗
+        </button>
+
+    </section>
+
+
+
+    <!-- BIRTHDAY DATE SCREEN -->
+
+    <section class="screen" id="birthdayCheck">
+
+        <div class="decoration">🎂💌</div>
+
+        <h2>Before we continue...</h2>
+
+        <p>Let's see if you REALLY know your birthday! 🤭</p>
+
+        <p>Enter your birthday date below:</p>
+
+        <input
+            type="text"
+            id="birthdayInput"
+            placeholder="DD/MM/YYYY"
+            maxlength="10"
+            inputmode="numeric"
+        >
+
+        <p class="error" id="errorMessage"></p>
+
+        <button onclick="checkBirthday()">
+            Check Birthday 💕
+        </button>
+
+    </section>
+
+
+
+    <!-- SECOND SURPRISE SCREEN -->
+
+    <section class="screen" id="secondSurprise">
+
+        <div class="decoration">🥳💗✨</div>
+
+        <h1>YOU GOT IT RIGHT!!</h1>
+
+        <p>Of course you know your own birthday, DIVA! 😭💋</p>
+
+        <p>But wait... there's one more surprise for you.</p>
+
+        <button onclick="showCake()">
+            Click for another surprise 💗
+        </button>
+
+    </section>
+
+
+
+    <!-- CAKE SCREEN -->
+
+    <section class="screen" id="cakeScreen">
+
+        <h1>HAPPY BIRTHDAY!! 💗</h1>
+
+        <p>I know chocolate is your favorite 🍫</p>
+
+        <div class="cake-area">
+
+            <div class="cake">
+
+                <div class="icing"></div>
+
+                <div class="strawberry">🍓</div>
+
+                <div class="chocolate-chip">🍫</div>
+
+                <div class="candle candle-one">
+                    <div class="flame" id="flame1"></div>
+                </div>
+
+                <div class="candle candle-two">
+                    <div class="flame" id="flame2"></div>
+                </div>
+
+                <div class="candle candle-three">
+                    <div class="flame" id="flame3"></div>
+                </div>
+
+                <div class="plate"></div>
+
+            </div>
+
+        </div>
+
+        <h2>Make a wish ✨</h2>
+
+        <p>Close your eyes and make it a good one! 💕</p>
+
+        <button id="blowButton" onclick="blowCandle()">
+            Press to blow 🕯️
+        </button>
+
+
+        <!-- MESSAGE AFTER BLOWING CANDLES -->
+
+        <div id="blownMessage" class="hidden">
+
+            <p class="wish-message">WISH GRANTED!! 💗</p>
+
+            <p>
+                May Allah bless you with endless happiness,
+                beautiful memories, success and everything
+                your heart wishes for. You deserve the world! 🥹💋
+            </p>
+
+
+            <!-- LIVE FRIENDSHIP COUNTER -->
+
+            <div class="counter-section">
+
+                <h2 class="counter-title">
+                    Time Since We Met 💗
+                </h2>
+
+                <p class="counter-subtitle">
+                    Since the day we met...
+                </p>
+
+                <div class="counter-grid">
+
+                    <div class="counter-box">
+                        <div class="counter-number" id="days">0</div>
+                        <div class="counter-label">DAYS</div>
+                    </div>
+
+                    <div class="counter-box">
+                        <div class="counter-number" id="hours">0</div>
+                        <div class="counter-label">HOURS</div>
+                    </div>
+
+                    <div class="counter-box">
+                        <div class="counter-number" id="minutes">0</div>
+                        <div class="counter-label">MINUTES</div>
+                    </div>
+
+                    <div class="counter-box">
+                        <div class="counter-number" id="seconds">0</div>
+                        <div class="counter-label">SECONDS</div>
+                    </div>
+
+                </div>
+
+                <p class="counter-blessing">
+                    Every second with you has been a blessing 🥹
+                </p>
+
+            </div>
+
+
+            <div class="decoration">🎉💐💗</div>
+
+
+            <!-- OUR SCRAPBOOK GALLERY -->
+
+            <div class="memory-gallery">
+
+                <h2 class="gallery-heading">
+                    A Little Trip Down Memory Lane 💗
+                </h2>
+
+                <p class="gallery-intro">
+                    Some of my favourite memories with my favourite girl 🥹
+                </p>
+
+
+                <!-- FIRST SECTION: US -->
+
+                <section class="memory-section">
+
+                    <h2 class="memory-title">
+                        US 🥹
+                    </h2>
+
+                    <div class="photo-grid">
+
+                        <div class="polaroid" onclick="openPhoto('memories/us1.jpg')">
+                            <img src="memories/us1.jpg" alt="A memory of us together">
+                            <p class="photo-caption">My girl and me 💗</p>
+                        </div>
+
+                        <div class="polaroid" onclick="openPhoto('memories/us2.jpg')">
+                            <img src="memories/us2.jpg" alt="A memory of us together">
+                            <p class="photo-caption">Forever us 🥹</p>
+                        </div>
+
+                        <div class="polaroid" onclick="openPhoto('memories/us3.jpg')">
+                            <img src="memories/us3.jpg" alt="A memory of us together">
+                            <p class="photo-caption">My favourite duo 🤭</p>
+                        </div>
+
+                        <div class="polaroid" onclick="openPhoto('memories/us4.jpg')">
+                            <img src="memories/us4.jpg" alt="A memory of us together">
+                            <p class="photo-caption">One for the books 💕</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- SECOND SECTION: HER PHOTOS -->
+
+                <section class="memory-section">
+
+                    <h2 class="memory-title">
+                        Prettiest girl ever!!!🥹
+                    </h2>
+
+                    <div class="photo-grid">
+
+                        <div class="polaroid" onclick="openPhoto('memories/her1.jpg')">
+                            <img src="memories/her1.jpg" alt="Beautiful birthday girl">
+                            <p class="photo-caption">Pretty girl 💗</p>
+                        </div>
+
+                        <div class="polaroid" onclick="openPhoto('memories/her2.jpg')">
+                            <img src="memories/her2.jpg" alt="Beautiful birthday girl">
+                            <p class="photo-caption">Absolutely gorgeous 😭</p>
+                        </div>
+
+                        <div class="polaroid" onclick="openPhoto('memories/her3.jpg')">
+                            <img src="memories/her3.jpg" alt="Beautiful birthday girl">
+                            <p class="photo-caption">My diva 💋</p>
+                        </div>
+
+                        <div class="polaroid" onclick="openPhoto('memories/her4.jpg')">
+                            <img src="memories/her4.jpg" alt="Beautiful birthday girl">
+                            <p class="photo-caption">Face card never declines 🤭</p>
+                        </div>
+
+                        <div class="polaroid" onclick="openPhoto('memories/her5.jpg')">
+                            <img src="memories/her5.jpg" alt="Beautiful birthday girl">
+                            <p class="photo-caption">Pretty as always 🥹</p>
+                        </div>
+
+                        <div class="polaroid" onclick="openPhoto('memories/her6.jpg')">
+                            <img src="memories/her6.jpg" alt="Beautiful birthday girl">
+                            <p class="photo-caption">A whole beauty 💗</p>
+                        </div>
+
+                        <div class="polaroid" onclick="openPhoto('memories/her7.jpg')">
+                            <img src="memories/her7.jpg" alt="Beautiful birthday girl">
+                            <p class="photo-caption">My favourite girl 💐</p>
+                        </div>
+
+                        <div class="polaroid" onclick="openPhoto('memories/her8.jpg')">
+                            <img src="memories/her8.jpg" alt="Beautiful birthday girl">
+                            <p class="photo-caption">Too pretty for words 😭</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- THIRD SECTION: OUR VIDEO -->
+
+                <section class="memory-section">
+
+                    <h2 class="memory-title">
+                        US again🤭
+                    </h2>
+
+                    <div class="video-frame">
+
+                        <video
+                            src="memories/us-video.mp4"
+                            controls
+                            playsinline
+                            preload="metadata"
+                        >
+                            Your browser does not support this video.
+                        </video>
+
+                        <p class="video-caption">
+                            Another memory to keep forever 💗
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <p class="counter-blessing">
+                    Here's to many more memories together 🥹💗
+                </p>
+
+
+                <!-- =================================
+                     LOVE LETTER AT THE VERY END
+                ================================== -->
+
+                <div class="love-letter-section">
+
+                    <h2 class="love-letter-heading">
+                        One Last Thing... 💌
+                    </h2>
+
+                    <p class="love-letter-subtitle">
+                        I saved something special just for you 🥹
+                    </p>
+
+
+                    <!-- CLICKABLE ENVELOPE -->
+
+                    <div
+                        class="envelope-wrapper"
+                        id="envelope"
+                        onclick="openLoveLetter()"
+                        role="button"
+                        tabindex="0"
+                        aria-label="Open your love letter"
+                    >
+
+                        <div class="envelope">
+
+                            <div class="letter-paper">
+
+                                <p>A little something...</p>
+
+                                <div class="letter-lines"></div>
+                                <div class="letter-lines"></div>
+                                <div class="letter-lines"></div>
+
+                            </div>
+
+                            <div class="envelope-flap"></div>
+
+                            <div class="envelope-front"></div>
+
+                            <div class="envelope-heart">
+                                ❤️
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BUTTON BELOW THE ENVELOPE -->
+
+                    <button
+                        class="love-letter-button"
+                        id="loveLetterButton"
+                        onclick="openLoveLetter()"
+                    >
+                        Click to open my love letter ❤️
+                    </button>
+
+
+                    <!-- YOUR ACTUAL LOVE LETTER -->
+
+                    <div class="full-letter" id="fullLetter">
+
+                        <h2>To my dearest friend,</h2>
+
+                        <p>
+                            Hey Najmaayy ❤️❤️. Happy birthday once more!
+                            You know that I’ll always wish you nothing but
+                            the best—looking back, that’s all I’ve ever
+                            wanted for you. May next year bring you all the
+                            joy in the world, because seeing you happy
+                            always makes me happy.
+                        </p>
+
+                        <p>
+                            Words can’t express how much I love you and our
+                            friendship. You’ve always been my day one, and
+                            no one shall ever surpass you. I love how you
+                            make something as simple as a walk in the park
+                            seem like the best memory we could share.
+                            Talking to you is the easiest thing in the world
+                            because I don’t have to think at all. You said
+                            you love talking to me because you feel like
+                            I’d never judge you, but in reality, you can
+                            never do any wrong in my eyes. I’ll always have
+                            your back, no matter what.
+                        </p>
+
+                        <p>
+                            I love youu from the bottom of my heart, and
+                            that will never change. From high school to
+                            uni—wait, actually from birth 😂.
+                        </p>
+
+                        <p>
+                            Anyways, happiest birthday my love ♥️♥️.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+<!-- ENLARGED PHOTO VIEW -->
+
+<div class="lightbox" id="lightbox" onclick="closePhoto()">
+
+    <button class="close-lightbox" onclick="closePhoto(event)">
+        &times;
+    </button>
+
+    <img id="lightboxImage" src="" alt="Enlarged memory">
+
+</div>
+
+
+
+<script>
+
+
+/* CHANGE BETWEEN SCREENS */
+
+function showScreen(screenId) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+
+        screen.classList.remove("active");
+
+    });
+
+    document.getElementById(screenId).classList.add("active");
+
+}
+
+
+
+/* FIRST BUTTON */
+
+function showBirthdayCheck() {
+
+    showScreen("birthdayCheck");
+
+}
+
+
+
+/* AUTOMATIC DATE SLASHES */
+
+const birthdayInput = document.getElementById("birthdayInput");
+
+birthdayInput.addEventListener("input", function() {
+
+    let numbers = this.value.replace(/\D/g, "").slice(0, 8);
+
+    if (numbers.length > 4) {
+
+        this.value =
+            numbers.slice(0, 2) + "/" +
+            numbers.slice(2, 4) + "/" +
+            numbers.slice(4);
+
+    } else if (numbers.length > 2) {
+
+        this.value =
+            numbers.slice(0, 2) + "/" +
+            numbers.slice(2);
+
+    } else {
+
+        this.value = numbers;
+
+    }
+
+});
+
+
+
+/* CHECK THE BIRTHDAY DATE */
+
+function checkBirthday() {
+
+    let answer = birthdayInput.value.trim();
+
+    if (answer === "16/12/2004") {
+
+        showScreen("secondSurprise");
+
+        document.getElementById("errorMessage").textContent = "";
+
+    } else {
+
+        document.getElementById("errorMessage").textContent =
+            "Oops! That's not right. Try again, birthday girl! 🤭";
+
+    }
+
+}
+
+
+
+/* SHOW THE CAKE */
+
+function showCake() {
+
+    showScreen("cakeScreen");
+
+}
+
+
+
+/* BLOW OUT ALL THREE CANDLES */
+
+function blowCandle() {
+
+    document.getElementById("flame1").classList.add("blown");
+
+    document.getElementById("flame2").classList.add("blown");
+
+    document.getElementById("flame3").classList.add("blown");
+
+    document.getElementById("blowButton").classList.add("hidden");
+
+    document.getElementById("blownMessage").classList.remove("hidden");
+
+}
+
+
+
+/* FLOATING PURPLE HEARTS */
+
+function createHeart() {
+
+    const heart = document.createElement("span");
+
+    heart.className = "heart";
+
+    heart.innerHTML = "💜";
+
+    heart.style.left = Math.random() * 100 + "%";
+
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+
+    document.getElementById("hearts").appendChild(heart);
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, 12000);
+
+}
+
+setInterval(createHeart, 600);
+
+
+
+/* LIVE FRIENDSHIP COUNTER */
+
+function updateFriendshipCounter() {
+
+    // January is month 0 in JavaScript.
+
+    const meetingDate = new Date(2019, 0, 7, 0, 0, 0);
+
+    const now = new Date();
+
+    let difference = now - meetingDate;
+
+    if (difference < 0) difference = 0;
+
+    const totalSeconds = Math.floor(difference / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+
+    const seconds = totalSeconds % 60;
+
+
+    document.getElementById("days").textContent =
+        days.toLocaleString();
+
+    document.getElementById("hours").textContent = hours;
+
+    document.getElementById("minutes").textContent = minutes;
+
+    document.getElementById("seconds").textContent = seconds;
+
+}
+
+
+// Update immediately, then every second.
+
+updateFriendshipCounter();
+
+setInterval(updateFriendshipCounter, 1000);
+
+
+
+/* OPEN A PHOTO IN THE ENLARGED VIEW */
+
+function openPhoto(photoPath) {
+
+    const lightbox = document.getElementById("lightbox");
+
+    const lightboxImage = document.getElementById("lightboxImage");
+
+    lightboxImage.src = photoPath;
+
+    lightbox.classList.add("open");
+
+}
+
+
+
+/* CLOSE THE ENLARGED PHOTO */
+
+function closePhoto(event) {
+
+    if (event) {
+
+        event.stopPropagation();
+
+    }
+
+    document.getElementById("lightbox").classList.remove("open");
+
+    document.getElementById("lightboxImage").src = "";
+
+}
+
+
+
+/* CLOSE PHOTO USING ESCAPE KEY */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closePhoto();
+
+    }
+
+});
+
+
+
+/* GALLERY SCROLL ANIMATION */
+
+const memorySections = document.querySelectorAll(".memory-section");
+
+const galleryObserver = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            galleryObserver.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+
+    threshold: 0.1
+
+});
+
+
+memorySections.forEach(function(section) {
+
+    galleryObserver.observe(section);
+
+});
+
+
+
+/* =================================
+   OPEN THE LOVE LETTER
+================================= */
+
+function openLoveLetter() {
+
+    const envelope = document.getElementById("envelope");
+
+    const fullLetter = document.getElementById("fullLetter");
+
+    const button = document.getElementById("loveLetterButton");
+
+    // Prevent the animation from restarting.
+
+    if (envelope.classList.contains("open")) {
+
+        fullLetter.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        return;
+
+    }
+
+    // Open the envelope.
+
+    envelope.classList.add("open");
+
+    // Reveal the actual letter after the envelope opens.
+
+    setTimeout(function() {
+
+        fullLetter.classList.add("show");
+
+        button.textContent = "Your letter is open ❤️";
+
+        fullLetter.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }, 700);
+
+}
+
+
+/* ALLOW KEYBOARD USERS TO OPEN THE ENVELOPE */
+
+document.getElementById("envelope").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter" || event.key === " ") {
+
+        event.preventDefault();
+
+        openLoveLetter();
+
+    }
+
+});
+
+
+</script>
+
+</body>
+</html>
